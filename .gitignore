@@ -1,0 +1,21 @@
+# Local credentials and Firebase project association
+secrets.h
+**/secrets.h
+.env
+.env.*
+!.env.example
+.firebaserc
+*serviceAccount*.json
+*service-account*.json
+*.pem
+*.key
+# Local build and tooling outputs
+.firebase/
+node_modules/
+.pio/
+build/
+*.bin
+*.elf
+firebase-debug*.log
+.DS_Store
+Thumbs.db

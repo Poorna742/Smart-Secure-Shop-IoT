@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+    <title>Smart Secure Shop Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .auth-screen {
+            max-width: 420px;
+            margin: 70px auto;
+            padding: 28px;
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 14px;
+            color: white;
+        }
+
+        .auth-screen input {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 7px;
+            border: 1px solid #64748b;
+            background: #0f172a;
+            color: white;
+        }
+
+        .auth-screen button, #logoutButton {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            background: #3b82f6;
+            color: white;
+            cursor: pointer;
+        }
+
+        #loginMessage {
+            color: #fca5a5;
+            margin-top: 12px;
+        }
+
+        #logoutButton {
+            background: #dc2626;
+            margin-top: 12px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Login Screen -->
+    <section id="loginScreen" class="auth-screen">
+        <h2>Smart Secure Shop</h2>
+        <p>Login to access the IoT Security Dashboard</p>
+
+        <form id="loginForm">
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                Login
+            </button>
+        </form>
+
+        <p id="loginMessage" aria-live="polite"></p>
+    </section>
+
+
+    <!-- Dashboard -->
+    <div id="dashboard" hidden>
+
+        <header>
+            <h1>Smart Secure Shop</h1>
+            <p>IoT Security Monitoring Dashboard</p>
+
+            <span id="connectionStatus" class="status connecting">
+                Connecting to Firebase...
+            </span>
+
+            <p id="lastUpdated">Waiting for sensor data...</p>
+
+            <p id="loggedInUser"></p>
+            <button id="logoutButton" type="button">Logout</button>
+        </header>
+
+        <main>
+            <section class="cards">
+
+                <div class="card">
+                    <h3>Temperature</h3>
+                    <p><span id="temperature">--</span> °C</p>
+                </div>
+
+                <div class="card">
+                    <h3>Humidity</h3>
+                    <p><span id="humidity">--</span> %</p>
+                </div>
+
+                <div class="card">
+                    <h3>Gas Level</h3>
+                    <p id="gasLevel">--</p>
+                </div>
+
+                <div class="card">
+                    <h3>Flame Status</h3>
+                    <p id="flameStatus">--</p>
+                </div>
+
+            </section>
+
+            <section class="history">
+
+                <h2>Historical Sensor Readings</h2>
+
+                <p class="section-description">
+                    View previously recorded sensor readings by selecting a date.
+                </p>
+
+                <div class="history-controls">
+                    <label for="historyDate">Select Date:</label>
+                    <input type="date" id="historyDate">
+                    <button id="loadHistory" type="button">
+                        Load History
+                    </button>
+                </div>
+
+                <p id="historyMessage" aria-live="polite"></p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date &amp; Time</th>
+                                <th>Temperature</th>
+                                <th>Humidity</th>
+                                <th>Gas Level</th>
+                                <th>Flame</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTable">
+                            <tr>
+                                <td colspan="5">
+                                    Select a date to load readings.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+        </main>
+
+        <footer>
+            Smart Secure Shop | IoT Security Monitoring System
+        </footer>
+
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
