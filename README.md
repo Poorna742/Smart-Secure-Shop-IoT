@@ -186,7 +186,7 @@ See [Setup Instructions](docs/SETUP.md) for the hardware, firmware, Firebase, Bl
 
 ## 👨‍💻 Developer
 
-**Poorna Madhusara Withanage**
+**Poorna Madhusara**
 
 BEng (Hons) in Computer Networking and Cloud Security  
 London Metropolitan University
